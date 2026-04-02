@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100% Offline Yangiliklar</title>
+    <style>
+        /* ========== OFFLINE STILLAR ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.6;
+        }
+
+        /* Ikonkalar - UTF-8 belgilar bilan */
+        .icon {
+            display: inline-block;
+            width: 20px;
+            text-align: center;
+            font-weight: normal;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .site-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: #0f172a;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .logo-text span {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        /* Til almashtirgich */
+        .lang-switcher {
+            display: flex;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 44px;
+        }
+
+        .lang-btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: transparent;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #0f172a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* Asosiy layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 30px;
+            margin: 30px 0 50px;
+        }
+
+        /* Yangiliklar */
+        .hero-news {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .hero-image {
+            height: 260px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            position: relative;
+        }
+
+        .hero-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #0f172a;
+            color: white;
+            padding: 6px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .hero-content {
+            padding: 28px 32px 32px;
+        }
+
+        .hero-content h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 20px;
+            color: #64748b;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+
+.news-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+        }
+
+        .card-image {
+            height: 160px;
+            background: linear-gradient(135deg, #334155, #475569);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+
+        /* Admin panel */
+        .admin-panel {
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .admin-header i {
+            font-size: 24px;
+            color: #0f172a;
+        }
+
+        .admin-header h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .admin-field {
+            margin-bottom: 20px;
+        }
+
+        .admin-field label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .admin-field input,
+        .admin-field textarea {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-size: 0.95rem;
+            color: #0f172a;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .admin-field input:focus,
+        .admin-field textarea:focus {
+            border-color: #0f172a;
+            background: white;
+        }
+
+        .admin-field textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 12px;
+            margin: 24px 0 0;
+        }
+
+        .save-btn {
+            background: #0f172a;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .save-btn:hover {
+            background: #1e293b;
+        }
+
+        .reset-btn {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            font-weight: 600;
+            padding: 14px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #e2e8f0;
+        }
+
+        /* Offline badge */
+        .offline-badge {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 40px;
+            padding: 12px 20px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #0369a1;
+            font-size: 0.9rem;
+        }
+
+        .offline-badge i {
+            font-size: 20px;
+            color: #0284c7;
+        }
+
+        .site-footer {
+            margin-top: auto;
+            padding: 30px 0;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #64748b;
+        }
+
+
+@media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .admin-panel {
+                position: static;
+            }
+        }
+        @media (max-width: 600px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <div class="logo-icon"><span>📰</span></div>
+                    <div class="logo-text">
+                        <h1>Offline Yangiliklar</h1>
+                        <span>100% internetga chiqmaydi</span>
+                    </div>
+                </div>
+
+                <div class="lang-switcher" id="langSwitcher">
+                    <button class="lang-btn active" data-lang="uz">O'zbek</button>
+                    <button class="lang-btn" data-lang="en">English</button>
+                    <button class="lang-btn" data-lang="ru">Русский</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-grid">
+            <!-- Yangiliklar -->
+            <section class="news-feed">
+                <div class="hero-news">
+                    <div class="hero-image">
+                        <span class="hero-tag" id="heroTag">📌 MUHIM</span>
+                    </div>
+                    <div class="hero-content">
+                        <h2 id="heroTitle">O'zbekiston 2025 taraqqiyot rejasini tasdiqladi</h2>
+                        <div class="meta-info">
+                            <span><span>🕒</span> <span id="heroTime">2 soat oldin</span></span>
+                            <span><span>👁️</span> 12.5k</span>
+                        </div>
+                        <p id="heroDesc">Hukumat yig'ilishida 2025 yilga mo'ljallangan iqtisodiy islohotlar va ijtimoiy dasturlar ma'qullandi.</p>
+                    </div>
+                </div>
+
+                <div class="news-grid">
+                    <div class="news-card">
+                        <div class="card-image"></div>
+                        <div class="card-content">
+                            <h4 id="card1Title">Toshkentda xalqaro forum o'tkaziladi</h4>
+                            <div class="meta-info" style="margin:0;"><span>🕒</span> 5 soat oldin</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="card-image"></div>
+                        <div class="card-content">
+                            <h4 id="card2Title">Yangi texnopark qurilishi boshlanadi</h4>
+                            <div class="meta-info" style="margin:0;"><span>🕒</span> 7 soat oldin</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="card-image"></div>
+                        <div class="card-content">
+                            <h4 id="card3Title">Eksport hajmi 20% ga oshdi</h4>
+                            <div class="meta-info" style="margin:0;"><span>🕒</span> 9 soat oldin</div>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="card-image"></div>
+                        <div class="card-content">
+                            <h4 id="card4Title">5000 ta yangi ish o'rni yaratiladi</h4>
+                            <div class="meta-info" style="margin:0;"><span>🕒</span> 11 soat oldin</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Admin panel -->
+            <aside class="admin-panel">
+                <div class="admin-header">
+                    <span style="font-size:24px;">⚙️</span>
+                    <h3>Admin panel</h3>
+                </div>
+
+
+<div class="admin-field">
+                    <label>🏷️ Rukn</label>
+                    <input type="text" id="inputHeroTag" value="📌 MUHIM">
+                </div>
+                <div class="admin-field">
+                    <label>📝 Sarlavha</label>
+                    <input type="text" id="inputHeroTitle" value="O'zbekiston 2025 taraqqiyot rejasini tasdiqladi">
+                </div>
+                <div class="admin-field">
+                    <label>📄 Tavsif</label>
+                    <textarea id="inputHeroDesc">Hukumat yig'ilishida 2025 yilga mo'ljallangan iqtisodiy islohotlar va ijtimoiy dasturlar ma'qullandi.</textarea>
+                </div>
+                <div class="admin-field">
+                    <label>⏰ Vaqt</label>
+                    <input type="text" id="inputHeroTime" value="2 soat oldin">
+                </div>
+
+                <div class="admin-field">
+                    <label>1-karta</label>
+                    <input type="text" id="inputCard1Title" value="Toshkentda xalqaro forum o'tkaziladi">
+                </div>
+                <div class="admin-field">
+                    <label>2-karta</label>
+                    <input type="text" id="inputCard2Title" value="Yangi texnopark qurilishi boshlanadi">
+                </div>
+
+                <div class="admin-actions">
+                    <button class="save-btn" id="updateBtn"><span>✅</span> Yangilash</button>
+                    <button class="reset-btn" id="resetBtn"><span>↩️</span></button>
+                </div>
+
+                <!-- OFFLINE BELGISI -->
+                <div class="offline-badge">
+                    <span>📴</span>
+                    <div>
+                        <strong>100% OFFLINE</strong><br>
+                        <span>Internetga chiqmaydi. Font Awesome yo'q. Faqat UTF-8 belgilar.</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="site-footer">
+            <p>© 2025 Offline Yangiliklar</p>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // Tozalash funksiyasi
+            function cleanText(text) {
+                if (!text) return '';
+                return String(text)
+                    .replace(/[<>\"\'\(\)\\\/]/g, '')
+                    .trim();
+            }
+
+            function safeText(element, text) {
+                if (element) {
+                    element.textContent = cleanText(text);
+                }
+            }
+
+            // Tillar
+            const translations = {
+                uz: {
+                    heroTitle: "O'zbekiston 2025 taraqqiyot rejasini tasdiqladi",
+                    heroDesc: "Hukumat yig'ilishida 2025 yilga mo'ljallangan iqtisodiy islohotlar va ijtimoiy dasturlar ma'qullandi.",
+                    card1: "Toshkentda xalqaro forum o'tkaziladi",
+                    card2: "Yangi texnopark qurilishi boshlanadi"
+                },
+                en: {
+                    heroTitle: "Uzbekistan approves 2025 development plan",
+                    heroDesc: "At the government meeting, economic reforms and social programs for 2025 were approved.",
+                    card1: "International forum to be held in Tashkent",
+                    card2: "Construction of new technopark begins"
+                },
+                ru: {
+                    heroTitle: "Узбекистан утвердил план развития на 2025 год",
+                    heroDesc: "На заседании правительства одобрены экономические реформы и социальные программы на 2025 год.",
+                    card1: "В Ташкенте пройдет международный форум",
+                    card2: "Начинается строительство нового технопарка"
+                }
+            };
+
+
+// Elementlar
+            const langBtns = document.querySelectorAll('.lang-btn');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroDesc = document.getElementById('heroDesc');
+            const card1Title = document.getElementById('card1Title');
+            const card2Title = document.getElementById('card2Title');
+            
+            const inputHeroTag = document.getElementById('inputHeroTag');
+            const inputHeroTitle = document.getElementById('inputHeroTitle');
+            const inputHeroDesc = document.getElementById('inputHeroDesc');
+            const inputHeroTime = document.getElementById('inputHeroTime');
+            const inputCard1Title = document.getElementById('inputCard1Title');
+            const inputCard2Title = document.getElementById('inputCard2Title');
+
+            // Til almashtirish
+            langBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    langBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const lang = this.dataset.lang;
+                    if (translations[lang]) {
+                        const t = translations[lang];
+                        
+                        safeText(heroTitle, t.heroTitle);
+                        safeText(heroDesc, t.heroDesc);
+                        safeText(card1Title, t.card1);
+                        safeText(card2Title, t.card2);
+                        
+                        if (inputHeroTitle) inputHeroTitle.value = cleanText(t.heroTitle);
+                        if (inputHeroDesc) inputHeroDesc.value = cleanText(t.heroDesc);
+                        if (inputCard1Title) inputCard1Title.value = cleanText(t.card1);
+                        if (inputCard2Title) inputCard2Title.value = cleanText(t.card2);
+                    }
+                });
+            });
+
+            // Yangilash
+            document.getElementById('updateBtn')?.addEventListener('click', function() {
+                safeText(document.getElementById('heroTag'), inputHeroTag?.value || "📌 MUHIM");
+                safeText(heroTitle, inputHeroTitle?.value || "O'zbekiston 2025 taraqqiyot rejasini tasdiqladi");
+                safeText(heroDesc, inputHeroDesc?.value || "Hukumat yig'ilishida 2025 yilga mo'ljallangan iqtisodiy islohotlar va ijtimoiy dasturlar ma'qullandi.");
+                safeText(document.getElementById('heroTime'), inputHeroTime?.value || "2 soat oldin");
+                safeText(card1Title, inputCard1Title?.value || "Toshkentda xalqaro forum o'tkaziladi");
+                safeText(card2Title, inputCard2Title?.value || "Yangi texnopark qurilishi boshlanadi");
+                
+                alert('✅ Yangilandi! (offline)');
+            });
+
+            // Reset
+            document.getElementById('resetBtn')?.addEventListener('click', function() {
+                const defaults = {
+                    tag: "📌 MUHIM",
+                    title: "O'zbekiston 2025 taraqqiyot rejasini tasdiqladi",
+                    desc: "Hukumat yig'ilishida 2025 yilga mo'ljallangan iqtisodiy islohotlar va ijtimoiy dasturlar ma'qullandi.",
+                    time: "2 soat oldin",
+                    card1: "Toshkentda xalqaro forum o'tkaziladi",
+                    card2: "Yangi texnopark qurilishi boshlanadi"
+                };
+                
+                if (inputHeroTag) inputHeroTag.value = defaults.tag;
+                if (inputHeroTitle) inputHeroTitle.value = defaults.title;
+                if (inputHeroDesc) inputHeroDesc.value = defaults.desc;
+                if (inputHeroTime) inputHeroTime.value = defaults.time;
+                if (inputCard1Title) inputCard1Title.value = defaults.card1;
+
+
+if (inputCard2Title) inputCard2Title.value = defaults.card2;
+                
+                safeText(document.getElementById('heroTag'), defaults.tag);
+                safeText(heroTitle, defaults.title);
+                safeText(heroDesc, defaults.desc);
+                safeText(document.getElementById('heroTime'), defaults.time);
+                safeText(card1Title, defaults.card1);
+                safeText(card2Title, defaults.card2);
+                
+                alert('✅ Tiklandi!');
+            });
+        })();
+    </script>
+</body>
+</html>
